@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayon AI Chatbot — WordPress OpenAI Plugin Preview</title>
+  <link rel="stylesheet" href="nayon-ai-chatbot/assets/css/chatbot.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #060b18; color: #f1f5f9; padding: 2rem 1rem 4rem; line-height: 1.6; }
+    .wrap { max-width: 1050px; margin: 0 auto; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2rem; align-items: start; }
+    .panel { background: #111827; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 1.5rem; }
+    .badge { display: inline-block; background: rgba(99,102,241,0.16); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.35); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    p { color: #94a3b8; font-size: 0.92rem; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 0.8rem 0 0.3rem; color: #cbd5e1; }
+    input, select, textarea { width: 100%; background: #0b1120; color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 0.65rem 0.8rem; font-family: inherit; font-size: 0.9rem; }
+    .note { margin-top: 1rem; padding: 0.75rem; border-radius: 10px; background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.28); color: #99f6e4; font-size: 0.84rem; }
+    @media (max-width: 840px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel">
+      <span class="badge">Project 7 • WordPress OpenAI Plugin</span>
+      <h1>Nayon AI Chatbot Configurator</h1>
+      <p>In WordPress, this plugin registers <code>/wp-json/nayon-ai/v1/chat</code> (calling OpenAI securely from PHP), <code>[nayon_ai_chatbot]</code> shortcode, and automatic floating widget injection.</p>
+
+      <label for="demoOpenAiKey">Optional OpenAI API Key (Live Browser Test)</label>
+      <input type="password" id="demoOpenAiKey" placeholder="sk-... (leave empty for smart offline context mode)" />
+
+      <label for="demoModel">OpenAI Model</label>
+      <select id="demoModel">
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+      </select>
+
+      <label for="ctxInput">Context-Aware System Prompt (CO3)</label>
+      <textarea id="ctxInput" rows="3">You are PulseAI, the assistant for Imtiaj Uddin Nayon's DIU MCT Web Engineering Lab sites. Help visitors explore features, pricing, and WordPress setup.</textarea>
+
+      <div class="note">
+        PDF Note satisfied: This same chatbot widget is also integrated directly into <strong>Project 5 (Landing Page)</strong> and can be auto-injected onto any WordPress page.
+      </div>
+    </section>
+
+    <section>
+      <div class="nac-chatbot nac-inline" data-nayon-chatbot style="--nac-accent: #6366f1;">
+        <div class="nac-window open" role="dialog" aria-label="AI Assistant">
+          <div class="nac-head">
+            <div>
+              <strong>PulseAI Assistant</strong>
+              <small>Context-Aware OpenAI Assistant</small>
+            </div>
+          </div>
+          <div class="nac-messages">
+            <div class="nac-msg bot">Hi! Ask me about features, pricing, WordPress integration, or DIU MCT Web Engineering projects.</div>
+          </div>
+          <div class="nac-chips">
+            <button type="button" class="nac-chip" data-q="What features are included?">Features</button>
+            <button type="button" class="nac-chip" data-q="Tell me about pricing plans">Pricing</button>
+            <button type="button" class="nac-chip" data-q="How do I install this in WordPress?">WordPress Setup</button>
+          </div>
+          <form class="nac-form">
+            <input type="text" class="nac-input" placeholder="Ask anything..." required />
+            <button type="submit" class="nac-send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="nayon-ai-chatbot/assets/js/chatbot.js"></script>
+</body>
+</html>
